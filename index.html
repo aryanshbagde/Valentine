@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chiki 💖 Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    h1 { font-size: 2.6em; }
+    h2 { margin-top: 30px; }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 20px;
+      margin: 25px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+      margin-top: 40px;
+      position: relative;
+      height: 240px;
+      width: 100%;
+    }
+
+    button {
+      font-size: 1.3em;
+      padding: 15px 30px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+    }
+
+    #yesBtn {
+      background: #00ffd5;
+      color: #333;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    }
+
+    #yesBtn:hover {
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    #noBtn {
+      background: #444;
+      color: white;
+      left: 50%;
+      top: 80px;
+      transform: translateX(-50%);
+    }
+
+    #anywaysBtn {
+      background: #fff3a0;
+      color: #333;
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: bold;
+    }
+
+    #roast {
+      margin-top: 20px;
+      font-size: 1.1em;
+      font-style: italic;
+      min-height: 28px;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hey Chiki 💖</h1>
+  <p>
+    🚨 VERY IMPORTANT ANNOUNCEMENT 🚨  
+    <br>It’s 14th February.  
+    <br>The universe is watching.
+  </p>
+
+  <!-- SERIOUS CAT GIF -->
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+       alt="Serious Cat Judging">
+
+  <p>
+    The person who:
+    <br>• Is emotionally invested now  
+    <br>• Has chosen chaos over dignity  
+    <br>• Is fully prepared to steal your heart 💘
+  </p>
+
+  <h2>If you say <b>YES</b> 💘</h2>
+  <p>
+    ✔ Free food  
+    <br>✔ Elite cuddles  
+    <br>✔ A Valentine who doesn’t care if you sing the wrong lyrics  
+    <br>✔ And still loves your voice 🎤💖  
+    <br>✔ A guy who loves hardware more but learned software just to ask Chiki to be his Valentine  
+    <br>✔ This website finally has a purpose
+  </p>
+
+  <h2>If you say <b>NO</b> 😶</h2>
+  <p>
+    ❌ I cry (dramatically)  
+    <br>❌ This button will embarrass you  
+    <br>❌ The universe will judge you
+  </p>
+
+  <h2>So Chiki… will you be my Valentine? 🌹</h2>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClicked()">YES 💕</button>
+    <button id="noBtn" onmouseover="avoidYes()">No 😶</button>
+    <button id="anywaysBtn" onclick="anywaysNo()">Anyways No 🙃</button>
+  </div>
+
+  <div id="roast"></div>
+
+  <footer>
+    Made with love, panic, and cats ❤️
+  </footer>
+</div>
+
+<script>
+  let roastCount = 0;
+  const roasts = [
+    "Chiki… eita ki shotti avoidance naki acting? 😌",
+    "Arre Chiki, eto bhaav bhalo na 😒",
+    "Ei Chiki, universe dekhe niyeche 👀",
+    "Valentine’s Day e eto attitude? 😐",
+    "Hardware theke software e eshechi tomar jonno 💀",
+    "Ei rokom korle Ei bhalo ei kharap shudhu kharap 😔"
+  ];
+
+  function avoidYes() {
+    const btn = document.getElementById("noBtn");
+
+    const container = document.querySelector(".buttons");
+    const maxX = container.offsetWidth - btn.offsetWidth;
+    const maxY = container.offsetHeight - btn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    document.getElementById("roast").innerText =
+      roasts[Math.min(roastCount, roasts.length - 1)];
+    roastCount++;
+  }
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="padding:60px;text-align:center;font-family:Comic Sans MS;">
+        <h1>🎉 YOU SAID YES 🎉</h1>
+        <p>
+          I knew you needed me…  
+          <br>because I am <b>BATMAN</b>!! 🦇
+        </p>
+
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+             style="max-width:320px;border-radius:20px;">
+
+        <h2>Happy Valentine’s Day 💖</h2>
+        <p>I love you more than this website.</p>
+      </div>
+    `;
+  }
+
+  function anywaysNo() {
+    document.body.innerHTML = `
+      <div style="padding:50px;text-align:center;font-family:Comic Sans MS;">
+        <h1>😔 Oh no.</h1>
+        <p>Chiki… that hurt.</p>
+
+        <img src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif"
+             style="max-width:320px;border-radius:20px;">
+        <p>
+          Somewhere a guy is replaying  
+          <br><i>Ei bhalo ei kharap</i>  
+          <br>and rethinking his life choices 😭
+        </p>
+        <p>
+          Ei Chiki…  
+          <br>ekta cat o dukkho pacche 😭
+        </p>
+
+        <button onclick="location.reload()"
+          style="font-size:1.2em;padding:15px 30px;border-radius:30px;
+                 border:none;background:#00ffd5;">
+          Okay fine, go back 💖
+        </button>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
